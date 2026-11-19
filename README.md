@@ -3,9 +3,9 @@
 
 An independent portfolio study using **NoiseModelling 6.0.0, QGIS 3.44.14, and OpenStreetMap** to predict road-traffic noise and compare two interventions on Via Ferruccio Ghinaglia in Cremona, Italy.
 
-The project extends my MSc work in room acoustics, impulse-response measurements and spatial acoustic mapping into environmental noise prediction. It covers input preparation, source emissions, propagation, model checks, mitigation comparison and technical reporting.
+This environmental noise prediction project was done as an educational case-study. It covers input preparation, source emissions, propagation, model checks, mitigation comparison and technical reporting.
 
-**Main finding:** at the selected roadside receiver, reducing assumed corridor speeds from 50 to 30 km/h reduced predicted Lden by **2.08 dB**. Halving corridor heavy-vehicle flows reduced it by **1.03 dB**. These are model predictions under assumed traffic conditions, and were not measured changes in Cremona.
+**Main finding:** at the selected roadside receiver, reducing assumed corridor speeds from 50 to 30 km/h reduced predicted Day-evening-night noise level (Lden) by **2.08 dB**. Halving corridor heavy-vehicle flows reduced it by **1.03 dB**. No real-life measurements were done, and the results are model predictions under assumed traffic conditions.
 
 [Read the complete report](Madhav_Gopi_Cremona_Noise_Study.pdf)
 
@@ -17,28 +17,19 @@ The project extends my MSc work in room acoustics, impulse-response measurements
 
 How do lower vehicle speeds and reduced heavy-vehicle flows affect predicted road-traffic noise in a small urban area with roadside buildings and spaces behind the first building row?
 
-The reporting area is approximately **600 × 600 m**. A larger surrounding geometry extract supplies the roads and obstacles needed for the **1,000 m source search distance**. The wider input context is excluded from the reporting area.
+The reporting area is approximately **600 × 600 m**. We also consider a larger **1,000 m source search distance** to include the influence of its roads and obstacles on the noise prediction. The wider input context is excluded from the reporting area.
 
 ## Scenarios
 
 | Scenario | Intervention on nine Ghinaglia road sections | Unchanged |
 |---|---|---|
 | A - Baseline | Assumed traffic with corridor speeds of 50 km/h | Reference case |
-| B - Speed reduction | Light- and heavy-vehicle speeds reduced to 30 km/h | Traffic flows, geometry and propagation settings |
+| B - Speed reduction | Light and heavy-vehicle speeds reduced to 30 km/h | Traffic flows, geometry and propagation settings |
 | C - Heavy-vehicle reduction | Heavy-vehicle flows reduced by 50% | Baseline speeds, light-vehicle flows, geometry and propagation settings |
 
 B and C are separate alternatives. Scenario C reduces total traffic as well as the heavy-vehicle share and it does not redistribute removed vehicles to other streets. Roads outside the intervention retain baseline inputs.
 
 ## Method
-
-```text
-OSM geometry and explicit traffic assumptions
-    → Road_Emission_from_Traffic
-    → LW_ROADS source emissions
-    → Noise_level_from_source at a common receiver grid
-    → D / E / N / DEN receiver results
-    → isobands, matched-receiver differences and QGIS layouts
-```
 
 | Model component | Setting |
 |---|---|
@@ -55,15 +46,15 @@ OSM geometry and explicit traffic assumptions
 | Atmospheric assumptions | 15 °C, 70% relative humidity; favourable propagation probability 0.5 in all 16 directions |
 | Road surface | CNOSSOS reference pavement DEF |
 
-Lden is an A-weighted day–evening–night indicator. The calculation uses 12/4/8-hour periods and +5 dB evening / +10 dB night penalties, combined by sound energy. This software period convention is not presented as a certified Italian regulatory assessment.
+Lden is an A-weighted day–evening–night indicator. The calculation uses 12/4/8-hour periods and +5 dB evening / +10 dB night penalties, combined by sound energy. This software period convention is not a certified Italian regulatory assessment.
 
-Traffic flows originate from importer defaults. Numeric OSM speed tags are used as unverified operating-speed proxies where available; other roads use documented class-based assumptions. The report explains these choices and their limitations.
+Traffic flows are importer defaults. Numeric OSM speed tags are used as unverified operating-speed proxies where available; other roads use documented class-based assumptions. The report explains these choices and their limitations.
 
 ## Mitigation maps
 
 ![Predicted Lden after reducing Ghinaglia speeds to 30 km/h, using the baseline colour classes.](figures/B_Speed30_Lden.png)
 
-*Scenario B. Identical colour classes allow comparison with A, although a change smaller than a 5 dB class can be difficult to see.*
+*Scenario B. Identical colour classes allow comparison with the baseline A, although a change smaller than a 5 dB class can be difficult to see.*
 
 ![Scenario C.](figures/C_HGV50_Lden.png)
 
@@ -71,7 +62,7 @@ Traffic flows originate from importer defaults. Numeric OSM speed tags are used 
 
 ![Lden difference between the speed-reduction scenario and baseline, with darker blue indicating a larger reduction.](figures/Delta_Lden_B_minus_A.png)
 
-*B minus A. Differences are calculated from unrounded levels at matching receivers, then interpolated on the common mesh. Negative values indicate improvement in noise reduction.*
+*B minus A. Differences are calculated from unrounded levels at matching receivers, then interpolated on the common mesh. Negative values (darker colours) indicate improvement in noise reduction.*
 
 ![Lden difference between the heavy-vehicle reduction scenario and baseline.](figures/Delta_Lden_C_minus_A.png)
 
@@ -96,7 +87,7 @@ Changes use unrounded results. R3 is farther from the intervention but louder th
 | Median predicted reduction | 0.03 dB | 0.02 dB |
 | Receivers with reduction ≥1 dB | 200 (7.5%) | 43 (1.6%) |
 
-Two points above low building roofs are excluded from outdoor statistics. These statistics weight grid points equally and are not population- or area-weighted. The two maxima occur at different receivers.
+These statistics weight grid points equally and are not population or area-weighted. The two maxima occur at different receivers.
 
 ## Traffic-flow sensitivity
 
