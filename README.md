@@ -118,6 +118,8 @@ Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 Software: [NoiseModelling](https://noisemodelling.readthedocs.io/en/v6.0.0/) · [QGIS](https://qgis.org/).
 
+_AI tools assisted with drafting text and plotting code; all modelling, data and results are my own._
+
 Tags: Environmental-noise prediction with CNOSSOS-EU; spatial data preparation and CRS management; traffic-emission modelling; receiver and output validation; controlled mitigation comparisons; QGIS cartography; engineering reporting.
 
 Study version 1.0 | September 2026.
